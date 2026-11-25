@@ -1,0 +1,23 @@
+# Normaliza o fim de linha: LF no repositório, nativo na área de trabalho.
+# Evita que um arquivo apareça como "todo alterado" só porque foi aberto no
+# Windows e salvo no Linux, ou vice-versa.
+* text=auto
+
+*.sql   text
+*.java  text
+*.js    text
+*.jsx   text
+*.mjs   text
+*.json  text
+*.yml   text
+*.md    text
+*.xml   text
+
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.pdf   binary
+*.ttf   binary
+*.otf   binary

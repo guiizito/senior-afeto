@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: senior-afeto-backend
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/senior_afeto}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      # O schema é criado/versionado pelo Flyway, não pelo Hibernate.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # O seed de demonstração NÃO roda automaticamente em produção.
+    baseline-on-migrate: true
+
+# Configuração da integração com a IA generativa (Google Gemini)
+senior-afeto:
+  lgpd:
+    # Chave de criptografia de dados sensíveis (LGPD). Venha de um cofre/variável de ambiente.
+    chave: ${LGPD_KEY:chave-demo-NAO-usar-em-producao}
+  gemini:
+    # Chave da API do Google Gemini (NÃO versionar — use variável de ambiente).
+    api-key: ${GEMINI_API_KEY:}
+    modelo: ${GEMINI_MODELO:gemini-3.5-flash-lite}
+    base-url: https://generativelanguage.googleapis.com/v1beta
+    system-prompt: >
+      Você é um assistente afetuoso e acolhedor especializado em gerontologia.
+      Responda sempre em até 3 frases curtas, com tom empático e motivador.
+      Nunca forneça diagnósticos, prescrições ou dosagens de medicamentos.
+      Se o idoso relatar dor intensa, emergência ou ideação de crise, oriente
+      gentilmente a procurar imediatamente um familiar ou o serviço de emergência (192).
+
+logging:
+  level:
+    br.edu.uninassau.seniorafeto: INFO

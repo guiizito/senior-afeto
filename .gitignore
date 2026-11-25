@@ -1,0 +1,45 @@
+# ---------------------------------------------------------------------------
+# Sénior Afeto — o que nunca entra no repositório
+# ---------------------------------------------------------------------------
+
+# Dependências: reconstruídas com `npm install` e `mvn package`.
+# São ~280 MB e mudam de máquina para máquina.
+node_modules/
+.pnp/
+.yarn/
+
+# Resultado de compilação
+target/
+dist/
+build/
+web-build/
+*.jar
+*.war
+*.class
+
+# Expo / React Native
+.expo/
+.expo-shared/
+*.jsbundle
+
+# Segredos e configuração local.
+# O .env guarda IP da rede, senha do banco e a chave do Gemini — nunca versionar.
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Logs e temporários
+*.log
+npm-debug.log*
+yarn-error.log*
+.cache/
+tmp/
+
+# Editor e sistema operacional
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
